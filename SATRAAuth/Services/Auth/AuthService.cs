@@ -84,7 +84,7 @@ namespace SATRAAuth.Services
 
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
             {
-                await _audit.LogAsync(user?.Id, email, "LoginFailed", "First login completed via OTP");
+                await _audit.LogAsync(user?.Id, email, "LoginFailed", "Sai email hoặc mật khẩu");
                 throw new ArgumentException("Sai password hoặc Email");
             }
 
@@ -145,7 +145,7 @@ namespace SATRAAuth.Services
         {
             var principal = _token.GetPrincipalFromExpiredToken(token);
             if (principal == null)
-                throw new ArgumentException("Token không hợp lệ");
+                throw new ArgumentException("Không tìm thấy Token");
 
             if (!Guid.TryParse(principal.FindFirstValue(ClaimTypes.NameIdentifier), out var userId) || !int.TryParse(principal.FindFirstValue("ver"), out var ver))
                 throw new ArgumentException("Token không hợp lệ");
