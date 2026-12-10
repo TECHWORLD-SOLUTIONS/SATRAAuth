@@ -21,9 +21,9 @@ namespace SATRAAuth.Controllers
             _audit = audit;
         }
         [HttpGet]
-        public async Task<IActionResult> GetAll(string? Username, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20)
+        public async Task<IActionResult> GetAll(string? Email, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20)
         {
-            var pagedResult = await _audit.GetAllAsync(Username, pageIndex, pageSize);
+            var pagedResult = await _audit.GetAllAsync(Email, pageIndex, pageSize);
             if (!pagedResult.Items.Any())
                 return Ok(ApiResponse<PagedResult<AuditDtos.AuditLogResultDto>>.ReturnResult("No result", pagedResult, 200));
 

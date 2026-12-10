@@ -32,7 +32,7 @@ namespace SATRAAuth.Services.Audit
             });
         }
 
-        public async Task<PagedResult<AuditDtos.AuditLogResultDto>> GetAllAsync(string? Username, int? pageIndex, int? pageSize)
+        public async Task<PagedResult<AuditDtos.AuditLogResultDto>> GetAllAsync(string? Username, int pageIndex, int pageSize)
         {
             var query = _db.AuditLogs.AsNoTracking();
 
@@ -45,8 +45,8 @@ namespace SATRAAuth.Services.Audit
             var totalCount = await query.CountAsync();
             var items = await query
                 .OrderByDescending(l => l.Id)
-                .Skip((pageIndex.Value - 1) * pageSize.Value)
-                .Take(pageSize.Value)
+                .Skip((pageIndex - 1) * pageSize)
+                .Take(pageSize)
                 .Select(u => new AuditDtos.AuditLogResultDto
                 {
                     Id = u.Id,
@@ -60,8 +60,8 @@ namespace SATRAAuth.Services.Audit
             return new PagedResult<AuditDtos.AuditLogResultDto>
             {
                 TotalCount = totalCount,
-                PageIndex = pageIndex.Value,
-                PageSize = pageSize.Value,
+                PageIndex = pageIndex,
+                PageSize = pageSize,
                 Items = items
             };
         }

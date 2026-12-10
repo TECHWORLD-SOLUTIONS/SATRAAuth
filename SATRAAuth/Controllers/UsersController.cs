@@ -33,12 +33,12 @@ namespace SATRAAuth.Controllers
 
         [HttpGet]
         [Authorize(Roles = Roles.Admin)]
-        public async Task<IActionResult> GetAll(string? Username, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20)
+        public async Task<IActionResult> GetAll(string? Email, [FromQuery] int pageIndex = 1, [FromQuery] int pageSize = 20)
         {
             var adminId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
             var adminEmail = User.FindFirstValue(ClaimTypes.Email)!;
 
-            var pagedResult = await _user.GetAllAsync(Username, pageIndex, pageSize, adminId, adminEmail);
+            var pagedResult = await _user.GetAllAsync(Email, pageIndex, pageSize, adminId, adminEmail);
             if (!pagedResult.Items.Any())
                 return Ok(ApiResponse<PagedResult<UserResultDto>>.ReturnResult("No result", pagedResult, 200));
 

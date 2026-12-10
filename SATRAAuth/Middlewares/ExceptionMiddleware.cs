@@ -63,8 +63,11 @@ namespace SATRAAuth.Middlewares
             var result = JsonSerializer.Serialize(ApiResponse<string?>.ReturnResult(message, null, statusCode));
             //var result = JsonSerializer.Serialize(ApiResponse<string>.ReturnResult(message, exception.Message, statusCode));
             context.Response.ContentType = "application/json";
+            //context.Response.StatusCode = statusCode;
+            //return context.Response.WriteAsync(result);
             context.Response.StatusCode = statusCode;
-            return context.Response.WriteAsync(result);
+            return context.Response.WriteAsJsonAsync(
+                ApiResponse<string?>.ReturnResult(message, null, statusCode));
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace SATRAAuth.Services.Auth
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace SATRAAuth.Services.Auth
 {
     public class AuthDtos
     {
@@ -13,19 +15,29 @@
 
         public class AuthLoginDto
         {
-            public string Email { get; set; }
-            public string Password { get; set; }
+            [Required(ErrorMessage = "Vui lòng nhập email")]
+            [EmailAddress(ErrorMessage = "Email không hợp lệ")]
+            public string Email { get; set; } = default!;
+            [Required(ErrorMessage = "Vui lòng nhập mật khẩu")]
+            public string Password { get; set; } = default!;
         }
 
         public class AuthRegisterDto
         {
-            public string Email { get; set; }
-            public string Password { get; set; }
+            [Required(ErrorMessage = "Vui lòng nhập email")]
+            [EmailAddress(ErrorMessage = "Email không hợp lệ")]
+            public string Email { get; set; } = default!;
+            [Required(ErrorMessage = "Vui lòng nhập mật khẩu")]
+            [StringLength(16, MinimumLength = 6, ErrorMessage = "Mật khẩu phải từ 6 đến 16 ký tự")]
+            public string Password { get; set; } = default!;
         }
 
         public class AuthOtpDto
         {
+            [Required(ErrorMessage = "Vui lòng nhập email")]
+            [EmailAddress(ErrorMessage = "Email không hợp lệ")]
             public string Email { get; set; }
+            [Required(ErrorMessage = "Vui lòng nhập mã Otp")]
             public string Otp { get; set; }
         }
 

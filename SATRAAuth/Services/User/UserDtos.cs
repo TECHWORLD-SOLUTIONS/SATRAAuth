@@ -11,7 +11,5 @@ namespace SATRAAuth.Services.User
             public string Role { get; set; } = Roles.User;
             public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         }
-
- 
     }
 }

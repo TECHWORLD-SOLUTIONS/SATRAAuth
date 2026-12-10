@@ -26,7 +26,7 @@ namespace SATRAAuth.Services.User
             _http = http;
         }
 
-        public async Task<PagedResult<UserDtos.UserResultDto>> GetAllAsync(string? Username, /*string? Role,*/ int? pageIndex, int? pageSize, Guid adminId, string adminEmail)
+        public async Task<PagedResult<UserDtos.UserResultDto>> GetAllAsync(string? Username, /*string? Role,*/ int pageIndex, int pageSize, Guid adminId, string adminEmail)
         {
             var query = _db.Users.AsNoTracking();
 
@@ -40,8 +40,8 @@ namespace SATRAAuth.Services.User
 
             var items = await query
                 .OrderBy(u => u.Id)
-                .Skip((pageIndex.Value - 1) * pageSize.Value)
-                .Take(pageSize.Value)
+                .Skip((pageIndex - 1) * pageSize)
+                .Take(pageSize)
                 .Select(u => new UserDtos.UserResultDto
                 {
                     Id = u.Id,
@@ -57,8 +57,8 @@ namespace SATRAAuth.Services.User
             return new PagedResult<UserDtos.UserResultDto>
             {
                 TotalCount = totalCount,
-                PageIndex = pageIndex.Value,
-                PageSize = pageSize.Value,
+                PageIndex = pageIndex,
+                PageSize = pageSize,
                 Items = items
             };
         }
