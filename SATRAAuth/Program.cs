@@ -122,29 +122,29 @@ builder.Services.AddAuthorization();
 builder.Services.AddSignalR();
 var app = builder.Build();
 ////////////////////////////////////////////////
-//using (var scope = app.Services.CreateScope())
-//{
-//    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-//    db.Database.Migrate();
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();
 
-//    var seeds = app.Configuration.GetSection("SeedUsers").Get<List<SeedUser>>() ?? [];
-//    foreach (var s in seeds)
-//    {
-//        var email = s.Email.Trim().ToLowerInvariant();
-//        if (db.Users.Any(u => u.Email == email)) 
-//            continue;   
+    var seeds = app.Configuration.GetSection("SeedUsers").Get<List<SeedUser>>() ?? [];
+    foreach (var s in seeds)
+    {
+        var email = s.Email.Trim().ToLowerInvariant();
+        if (db.Users.Any(u => u.Email == email))
+            continue;
 
-//        db.Users.Add(new SATRAAuth.Models.User
-//        {
-//            Email = email,
-//            PasswordHash = BCrypt.Net.BCrypt.HashPassword(s.Password),
-//            Role = s.Role,
-//            IsEmailVerified = true,
-//            IsFirstLogin = true
-//        });
-//    }
-//    db.SaveChanges();
-//}
+        db.Users.Add(new SATRAAuth.Models.User
+        {
+            Email = email,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(s.Password),
+            Role = s.Role,
+            IsEmailVerified = true,
+            IsFirstLogin = true
+        });
+    }
+    db.SaveChanges();
+}
 //////////////////////////////////////////////
 app.UseMiddleware<ExceptionMiddleware>();
 app.MapGet("/", context =>
