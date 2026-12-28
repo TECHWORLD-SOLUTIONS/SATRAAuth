@@ -122,7 +122,6 @@ namespace SATRAAuth.Services
         {
             var email = dto.Email.Trim().ToLowerInvariant();
             if (!await _otp.VerifyAsync(email, OtpType.Login, dto.Otp))
-                //return BadRequest(new { message = "OTP không đúng hoặc đã hết hạn" });
                 throw new ArgumentException("Sai mã OTP hoặc hết hạn");
 
             var user = await _db.Users.FirstAsync(u => u.Email == email);

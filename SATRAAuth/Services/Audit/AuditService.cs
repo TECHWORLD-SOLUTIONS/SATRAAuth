@@ -18,7 +18,7 @@ namespace SATRAAuth.Services.Audit
         }
         public async Task LogAsync(Guid? userId, string email, string action, string? detail = null)
         {
-            var log = new AuditLog { UserId = userId, Email = email, Action = action, Detail = detail };
+            var log = new AuditLog {UserId = userId, Email = email, Action = action, Detail = detail};
             _db.AuditLogs.Add(log);
             await _db.SaveChangesAsync();
             await _hub.Clients.Group(AuditHub.AdminGroup).SendAsync("ReceiveAudit", new
@@ -57,6 +57,7 @@ namespace SATRAAuth.Services.Audit
                     CreatedAt = u.CreatedAt
                 })
                 .ToListAsync();
+
             return new PagedResult<AuditDtos.AuditLogResultDto>
             {
                 TotalCount = totalCount,

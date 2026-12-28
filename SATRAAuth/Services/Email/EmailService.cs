@@ -26,6 +26,7 @@ namespace SATRAAuth.Services.Email
                 _logger.LogWarning("[DEV - SMTP not configured] Email to {To} | {Subject} | {Body}", to, subject, body);
                 return;
             }
+
             var msg = new MimeMessage();
             msg.From.Add(new MailboxAddress("SATRA Auth", s["From"]!));
             msg.To.Add(MailboxAddress.Parse(to));

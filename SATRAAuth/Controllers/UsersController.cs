@@ -41,7 +41,6 @@ namespace SATRAAuth.Controllers
             var pagedResult = await _user.GetAllAsync(Email, pageIndex, pageSize, adminId, adminEmail);
             if (!pagedResult.Items.Any())
                 return Ok(ApiResponse<PagedResult<UserResultDto>>.ReturnResult("No result", pagedResult, 200));
-
             return Ok(ApiResponse<PagedResult<UserResultDto>>.ReturnResult("Get list user success", pagedResult, 200));
         }
 
@@ -62,17 +61,12 @@ namespace SATRAAuth.Controllers
         //public async Task<IActionResult> Me()
         //{
         //    var idClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
         //    if (string.IsNullOrEmpty(idClaim))
         //        return Unauthorized();
-
         //    var id = Guid.Parse(idClaim);
-
         //    var result = await _user.Me(id);
-
         //    if (result == null)
         //        return NotFound(new { message = "Không tìm thấy user" });
-
         //    return Ok(result);
         //}
     } 

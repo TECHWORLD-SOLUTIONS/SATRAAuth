@@ -13,6 +13,7 @@ namespace SATRAAuth.Middlewares
             _next = next;
             _logger = logger;
         }
+
         public async Task InvokeAsync(HttpContext context)
         {
             try
@@ -66,8 +67,7 @@ namespace SATRAAuth.Middlewares
             //context.Response.StatusCode = statusCode;
             //return context.Response.WriteAsync(result);
             context.Response.StatusCode = statusCode;
-            return context.Response.WriteAsJsonAsync(
-                ApiResponse<string?>.ReturnResult(message, null, statusCode));
+            return context.Response.WriteAsJsonAsync(ApiResponse<string?>.ReturnResult(message, null, statusCode));
         }
     }
 }
